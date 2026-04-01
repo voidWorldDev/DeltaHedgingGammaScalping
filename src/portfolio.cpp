@@ -48,8 +48,7 @@ void Portfolio::set_hedge_position(long position) {
     hedge_position_ = position;
 }
 
-PnLAttribution Portfolio::compute_pnl_attribution(double spot, double option_price,
-                                                 double prev_spot, double prev_option_price,
+PnLAttribution Portfolio::compute_pnl_attribution(double spot, double prev_spot,
                                                  const Greeks& greeks, const Greeks& prev_greeks,
                                                  double transaction_costs) {
     PnLAttribution attr;

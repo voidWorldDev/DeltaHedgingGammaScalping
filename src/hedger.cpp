@@ -36,6 +36,18 @@ double HedgeStrategy::calculate_transaction_cost(double trade_value) {
            config_.transaction_cost_proportional * std::abs(trade_value);
 }
 
+double HedgeStrategy::get_delta_threshold() const {
+    return config_.delta_threshold;
+}
+
+double HedgeStrategy::get_gamma_threshold() const {
+    return config_.gamma_threshold;
+}
+
+bool HedgeStrategy::is_gamma_scalping_enabled() const {
+    return config_.enable_gamma_scalping;
+}
+
 DeltaHedger::DeltaHedger(const HedgeConfig& config, const Option& option)
     : config_(config), option_(option), 
       portfolio_(0.0), strategy_(config),

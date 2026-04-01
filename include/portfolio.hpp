@@ -56,8 +56,7 @@ public:
     long get_hedge_position() const { return hedge_position_; }
     void set_hedge_position(long position);
     
-    PnLAttribution compute_pnl_attribution(double spot, double option_price,
-                                          double prev_spot, double prev_option_price,
+    PnLAttribution compute_pnl_attribution(double spot, double prev_spot,
                                           const Greeks& greeks, const Greeks& prev_greeks,
                                           double transaction_costs);
     
